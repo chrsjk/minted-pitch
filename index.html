@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minted pitch</title>
+<meta name="claude:search" content="A one-minute scrolling Pecha Kucha pitch for Minted, a recycled drinking water brand for Los Angeles, told as a story. A concert-goer sees everyone wearing the same tattoo, looks it up, and finds a water bottle whose label peels off into a temporary tattoo; then a QR tattoo at the LA Marathon that unlocks your race results, and a 2027 to 2032 rollout. Ten big-image slides with a pinned bottle, autoplay and a notes panel with the spoken script.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#EEEEEA;--ink:#0D0D0D;--mint:#7FE3B8;--mute:#5d5d58}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.02;margin:0 0 .3em;letter-spacing:-.025em}
+h2{font-size:clamp(40px,5.6vw,84px)}
+p{margin:0 0 .8em;max-width:34em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:12px;padding:12px clamp(14px,3vw,32px);color:#fff;mix-blend-mode:difference;font-weight:600;font-size:14px}
+.bar .brand{font-weight:900;font-size:18px;margin-right:auto}
+.bar button{font:inherit;color:inherit;background:none;border:1.5px solid currentColor;border-radius:99px;padding:8px 16px;min-height:40px;cursor:pointer}
+.bar button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.bar button{white-space:nowrap}@media(max-width:760px){#count{display:none}.bar button{padding:6px 12px;min-height:36px}}
+html.presenting .bar,html.presenting .notes{opacity:0;pointer-events:none;transition:opacity .4s}html.presenting.peek .bar{opacity:1;pointer-events:auto}
+.taphint{display:none}
+html.tapnav .taphint{display:block;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:23;background:rgba(13,13,13,.78);color:#fff;font:700 13px Figtree,Inter,sans-serif;padding:8px 14px;border-radius:99px;pointer-events:none;animation:hintOut .6s 4s forwards}
+@keyframes hintOut{to{opacity:0;visibility:hidden}}
+.prog{position:fixed;left:0;top:0;height:4px;width:0;background:var(--mint);z-index:21}
+.notes{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);width:min(720px,calc(100% - 24px));z-index:22;background:rgba(13,13,13,.92);color:#f3f3ee;border-radius:16px;padding:14px 18px;font-size:18px;line-height:1.45;transition:transform .35s;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.notes.open{transform:translate(-50%,0)}
+.notes small{display:block;color:var(--mint);font-weight:800;font-size:13px}
+.stage{position:fixed;left:50%;top:50%;height:min(78vh,980px);aspect-ratio:543/1631;z-index:1;pointer-events:none;will-change:transform,opacity;transform:translate(-50%,-46%);opacity:0}
+.stage img{position:absolute;left:0;width:100%;display:block}
+.stage .body{top:0;height:100%}
+@property --f{syntax:'<number>';inherits:true;initial-value:0}
+.stage{--f:0;transition:--f .5s ease}
+.stage.peel{--f:.44;transition:--f 1.9s cubic-bezier(.5,.05,.25,1) .4s}
+.bwrap{position:absolute;left:0;width:100%;top:25.703%;height:12.966%}
+.bwrap .att{position:absolute;left:0;top:0;width:100%;height:100%;clip-path:inset(-3% calc(var(--f) * 100%) -3% 0)}
+.bwrap .sh{position:absolute;top:0;height:100%;left:calc((1 - var(--f)) * 100%);width:16%;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent);opacity:min(1,calc(var(--f) * 6))}
+.flap{position:absolute;top:-2%;height:104%;left:calc((1 - 2 * var(--f)) * 100%);width:calc(var(--f) * 100%);border-radius:6px 0 0 6px;background:linear-gradient(90deg,#d9d9d4 0%,#f3f3ef 18%,#fff 55%,#e2e2dd 82%,#9e9e99 100%);box-shadow:-4px 8px 16px rgba(0,0,0,.45);transform-origin:100% 50%;transform:perspective(500px) rotateY(calc(var(--f) * -38deg)) rotate(calc(var(--f) * -7deg));opacity:min(1,calc(var(--f) * 12));overflow:hidden}
+.flap::before{content:"";position:absolute;inset:11% 12%;background:url(tattoo-rev.png) center/contain no-repeat;opacity:.9}
+.flap::after{content:"";position:absolute;top:0;bottom:0;right:0;width:5px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),rgba(0,0,0,.25))}
+.stage .shadow{position:absolute;left:8%;right:8%;bottom:-2.5%;height:5%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);filter:blur(2px)}
+</style>
+<div class="prog" id="prog"></div>
+<div class="taphint" aria-hidden="true">Tap for next slide</div>
+<header class="bar">
+  <span class="brand">Minted</span>
+  <span id="count">01 / 10</span>
+  <button id="nbtn" type="button" aria-expanded="false">Script</button>
+  <button id="sbtn" type="button" aria-pressed="true" aria-label="Sound on" title="Sound on">🔊</button>
+  <button id="play" type="button">Play · 1:00</button>
+</header>
+<div class="notes" id="notes" aria-live="polite"></div>
+
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="shadow"></div>
+  <img class="body" src="peeled.webp" alt="">
+  <div class="bwrap"><img class="att" src="band.webp" alt=""><div class="sh"></div><div class="flap"></div></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="drop"><path d="M60 16C60 16 34 50 34 72a26 26 0 0 0 52 0C86 50 60 16 60 16Z"/></g>
+    <symbol id="t-run" viewBox="0 0 120 140"><g fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"><use href="#drop"/><path d="M34 64C20 58 12 48 8 38M34 72C18 70 10 62 6 52M36 80C22 82 14 76 9 68M86 64C100 58 108 48 112 38M86 72C102 70 110 62 114 52M84 80C98 82 106 76 111 68"/><path d="M14 106H106L100 116L106 126H14L20 116Z"/></g><text x="60" y="81" text-anchor="middle" font-family="Figtree" font-weight="900" font-size="17" fill="#141414">26.2</text><text x="60" y="121" text-anchor="middle" font-family="UnifrakturMaguntia" font-size="14" textLength="74" lengthAdjust="spacingAndGlyphs" fill="#141414">LA Marathon</text></symbol>
+    <symbol id="t-live" viewBox="0 0 120 140"><g fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"><use href="#drop"/><path d="M26 54a34 34 0 0 0 0 36M16 46a46 46 0 0 0 0 52M94 54a34 34 0 0 1 0 36M104 46a46 46 0 0 1 0 52M60 4v6M57 7h6M20 20v6M17 23h6M100 22v6M97 25h6"/><path d="M14 106H106L100 116L106 126H14L20 116Z"/></g><text x="60" y="82" text-anchor="middle" font-family="Figtree" font-weight="900" font-size="15" fill="#141414">LIVE</text><text x="60" y="121" text-anchor="middle" font-family="UnifrakturMaguntia" font-size="14" textLength="74" lengthAdjust="spacingAndGlyphs" fill="#141414">Minted Sessions</text></symbol>
+    <symbol id="t-ride" viewBox="0 0 120 140"><g fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="34" cy="80" r="17"/><circle cx="86" cy="80" r="17"/><path d="M34 80L52 52H80L86 80M52 52L62 80H34M80 52L74 42M68 42h12M48 46h10"/><path d="M60 10c0 0-9 11-9 17a9 9 0 0 0 18 0c0-6-9-17-9-17Z"/><path d="M14 106H106L100 116L106 126H14L20 116Z"/></g><text x="60" y="121" text-anchor="middle" font-family="UnifrakturMaguntia" font-size="14" textLength="60" lengthAdjust="spacingAndGlyphs" fill="#141414">CicLAvia</text></symbol>
+    <symbol id="t-home" viewBox="0 0 120 140"><g fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round"><path d="M60 102C62 86 66 70 63 48"/><path d="M63 48C51 36 37 38 26 46M63 48C55 32 45 26 34 26M63 48C67 32 77 26 89 28M63 48C75 40 89 42 97 52M63 48C63 36 67 26 71 20M26 46c2 6 6 9 10 10M97 52c-3 5-7 8-11 8"/><path d="M28 18c0 0-8 10-8 15a8 8 0 0 0 16 0c0-5-8-15-8-15Z"/><path d="M38 102h44"/><path d="M14 106H106L100 116L106 126H14L20 116Z"/></g><text x="60" y="121" text-anchor="middle" font-family="UnifrakturMaguntia" font-size="14" textLength="74" lengthAdjust="spacingAndGlyphs" fill="#141414">Game Day</text></symbol>
+  </defs>
+</svg>
+
+<style>
+.s{position:relative;min-height:100vh;min-height:100svh;overflow:hidden}
+.dark{background:var(--ink);color:#f3f3ee}
+.mintbg{background:var(--mint)}
+.js .s6z .in{opacity:0;transition:opacity .45s}.js .s6z.on .in{opacity:1;transition:opacity .5s .5s}
+.s5 .in{align-content:start;padding-top:9vh}.s5 h2{font-size:clamp(34px,4.4vw,64px)}
+.in{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:grid;align-content:center;max-width:1240px;margin:0 auto;padding:96px clamp(18px,5vw,56px) 64px}
+.L .t{max-width:min(46%,600px)}
+.R .t{max-width:min(46%,600px);margin-left:auto}
+.C{justify-items:center;text-align:center}
+.js .s .t>*{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .s.on .t>*{opacity:1;transform:none}
+.js .s.on .t>*:nth-child(2){transition-delay:.15s}.js .s.on .t>*:nth-child(3){transition-delay:.3s}
+.hl{background:linear-gradient(transparent 62%,var(--mint) 62%)}
+.dark .hl{background:none;color:var(--mint)}
+.mintbg .hl{background:linear-gradient(transparent 62%,#fff 62%)}
+.logo{font-weight:900;letter-spacing:-.04em;white-space:nowrap}
+.logo .i{position:relative;display:inline-block}
+.logo .i svg{position:absolute;left:50%;top:.13em;width:.2em;transform:translateX(-50%);fill:var(--mint)}
+.who{display:inline-flex;gap:12px;align-items:center;font-weight:700;font-size:17px;margin-bottom:12px}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:24px;background:var(--mint);color:var(--ink);flex:none}
+.who b{display:block;font-size:22px;font-weight:900;line-height:1.1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-weight:800;font-size:15px;border:1.5px solid currentColor;border-radius:99px;padding:6px 14px}
+.concert{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 0%,#2b1f4d,#08080d 72%);overflow:hidden}
+.beam{position:absolute;top:-8%;left:var(--x);width:22vw;height:125%;transform-origin:50% 0;background:linear-gradient(var(--c),transparent 78%);filter:blur(8px);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);transform:translateX(-50%) rotate(var(--r));animation:sway 5s ease-in-out infinite alternate;opacity:.75}
+@keyframes sway{to{transform:translateX(-50%) rotate(calc(var(--r) * -1))}}
+.crowd{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:42%}
+@media(max-width:760px){.L .t,.R .t{max-width:none;margin:0}.in{align-content:start;padding-top:84px}}
+</style>
+
+<!-- 1 TAYE AT THE SHOW -->
+<style>
+.s1 .in{align-content:center;grid-template-columns:1fr;justify-items:center;gap:clamp(24px,4vw,60px);align-items:center;padding-bottom:6vh}
+.s1 .t>div:first-child{align-self:end}
+.s1 .crowd rect[fill="#dff7ec"]{opacity:.28}
+.s1 h2,.s1 p{text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.s1 .t{display:contents}
+.photo{margin:0;height:min(80vh,780px);max-width:60vw;aspect-ratio:3/4;border-radius:22px;overflow:hidden;border:6px solid #f3f3ee;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(127,227,184,.25);transform:rotate(4deg)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.js .s1 .photo{opacity:0;transform:rotate(10deg) translateY(40px) scale(.92);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .s1.on .photo{opacity:1;transform:rotate(4deg)}
+@media(max-width:760px){.s1 .in{grid-template-columns:1fr;align-content:start}.photo{height:auto;max-width:none;width:min(78vw,340px);order:-1;justify-self:center}}
+</style>
+<section class="s s1 dark" data-d="5" data-p="0,30,.6,0,0,0" data-n="This is Taye. Last weekend, he was at John Summit.">
+  <div class="concert">
+    <div class="beam" style="--x:20%;--r:-24deg;--c:rgba(127,227,184,.55)"></div>
+    <div class="beam" style="--x:42%;--r:14deg;--c:rgba(170,120,255,.5);animation-duration:6.5s"></div>
+    <div class="beam" style="--x:62%;--r:-12deg;--c:rgba(127,227,184,.45);animation-duration:4.2s"></div>
+    <div class="beam" style="--x:82%;--r:22deg;--c:rgba(255,120,200,.45);animation-duration:5.6s"></div>
+    <svg class="crowd" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M461 420 Q463 287 511 282 Q559 287 561 420Z" fill="#121019"/><circle cx="511" cy="255" r="21" fill="#121019"/><rect x="471" y="134" width="16" height="153" rx="8" fill="#121019" transform="rotate(-12 479 279)"/><rect x="472" y="116" width="15" height="24" rx="3" fill="#dff7ec" opacity=".85" transform="rotate(-12 479 279)"/><path d="M764 420 Q766 279 812 274 Q859 279 860 420Z" fill="#121019"/><circle cx="812" cy="248" r="20" fill="#121019"/><rect x="773" y="132" width="16" height="147" rx="8" fill="#121019" transform="rotate(-16 781 271)"/><rect x="774" y="115" width="14" height="23" rx="3" fill="#dff7ec" opacity=".85" transform="rotate(-16 781 271)"/><path d="M844 420 Q846 295 907 289 Q969 295 971 420Z" fill="#121019"/><circle cx="907" cy="254" r="27" fill="#121019"/><path d="M24 420 Q26 273 81 268 Q137 273 139 420Z" fill="#121019"/><circle cx="81" cy="236" r="24" fill="#121019"/><rect x="35" y="98" width="18" height="175" rx="9" fill="#121019" transform="rotate(-11 45 264)"/><rect x="36" y="78" width="17" height="28" rx="3" fill="#dff7ec" opacity=".85" transform="rotate(-11 45 264)"/><path d="M121 420 Q122 293 173 288 Q224 293 226 420Z" fill="#121019"/><circle cx="173" cy="259" r="22" fill="#121019"/><rect x="131" y="132" width="17" height="161" rx="8" fill="#121019" transform="rotate(-12 139 285)"/><path d="M35 420 Q36 272 83 268 Q130 272 131 420Z" fill="#121019"/><circle cx="83" cy="241" r="20" fill="#121019"/><path d="M629 420 Q630 287 681 281 Q732 287 734 420Z" fill="#121019"/><circle cx="681" cy="253" r="22" fill="#121019"/><path d="M411 420 Q413 295 472 289 Q530 295 532 420Z" fill="#121019"/><circle cx="472" cy="256" r="25" fill="#121019"/><rect x="501" y="109" width="20" height="186" rx="10" fill="#121019" transform="rotate(16 511 285)"/><path d="M1124 420 Q1126 298 1176 293 Q1227 298 1229 420Z" fill="#121019"/><circle cx="1176" cy="264" r="22" fill="#121019"/><rect x="1202" y="138" width="17" height="160" rx="8" fill="#121019" transform="rotate(8 1210 290)"/><rect x="1202" y="119" width="15" height="25" rx="3" fill="#dff7ec" opacity=".85" transform="rotate(8 1210 290)"/><path d="M1456 420 Q1458 299 1511 294 Q1563 299 1565 420Z" fill="#121019"/><circle cx="1511" cy="264" r="23" fill="#121019"/><rect x="1537" y="132" width="18" height="167" rx="9" fill="#121019" transform="rotate(12 1546 290)"/><rect x="1538" y="113" width="16" height="26" rx="3" fill="#dff7ec" opacity=".85" transform="rotate(12 1546 290)"/><path d="M734 420 Q736 276 795 270 Q853 276 855 420Z" fill="#121019"/><circle cx="795" cy="237" r="25" fill="#121019"/><rect x="824" y="90" width="20" height="186" rx="10" fill="#121019" transform="rotate(14 834 266)"/><path d="M20 420 Q22 293 79 287 Q137 293 139 420Z" fill="#121019"/><circle cx="79" cy="254" r="25" fill="#121019"/><path d="M1276 420 Q1277 280 1328 275 Q1378 280 1380 420Z" fill="#121019"/><circle cx="1328" cy="247" r="22" fill="#121019"/><path d="M-38 420 Q-36 276 17 270 Q70 276 72 420Z" fill="#121019"/><circle cx="17" cy="240" r="23" fill="#121019"/><rect x="-27" y="107" width="18" height="169" rx="9" fill="#121019" transform="rotate(-9 -19 267)"/><rect x="-27" y="87" width="16" height="27" rx="3" fill="#dff7ec" opacity=".85" transform="rotate(-9 -19 267)"/><path d="M1137 420 Q1139 297 1191 292 Q1243 297 1245 420Z" fill="#121019"/><circle cx="1191" cy="263" r="23" fill="#121019"/><path d="M199 420 Q200 278 253 273 Q305 278 307 420Z" fill="#121019"/><circle cx="253" cy="243" r="23" fill="#121019"/><rect x="279" y="112" width="17" height="166" rx="9" fill="#121019" transform="rotate(22 288 270)"/><rect x="280" y="93" width="16" height="26" rx="3" fill="#dff7ec" opacity=".85" transform="rotate(22 288 270)"/><path d="M608 420 Q609 296 661 291 Q713 296 715 420Z" fill="#121019"/><circle cx="661" cy="262" r="22" fill="#121019"/><path d="M177 420 Q179 274 228 270 Q276 274 278 420Z" fill="#121019"/><circle cx="228" cy="242" r="21" fill="#121019"/><rect x="252" y="120" width="16" height="154" rx="8" fill="#121019" transform="rotate(22 260 266)"/><rect x="253" y="102" width="15" height="24" rx="3" fill="#dff7ec" opacity=".85" transform="rotate(22 260 266)"/><path d="M392 420 Q394 283 442 278 Q491 283 492 420Z" fill="#121019"/><circle cx="442" cy="251" r="21" fill="#121019"/><path d="M453 420 Q455 293 503 288 Q550 293 552 420Z" fill="#121019"/><circle cx="503" cy="261" r="21" fill="#121019"/><path d="M994 420 Q996 287 1054 282 Q1112 287 1114 420Z" fill="#121019"/><circle cx="1054" cy="249" r="25" fill="#121019"/><path d="M1482 420 Q1484 290 1541 284 Q1598 290 1600 420Z" fill="#121019"/><circle cx="1541" cy="252" r="25" fill="#121019"/><rect x="1570" y="109" width="19" height="180" rx="9" fill="#121019" transform="rotate(7 1579 280)"/><path d="M34 420 Q35 273 82 268 Q129 273 131 420Z" fill="#121019"/><circle cx="82" cy="241" r="20" fill="#121019"/><rect x="106" y="124" width="16" height="149" rx="8" fill="#121019" transform="rotate(17 113 265)"/><rect x="106" y="107" width="14" height="23" rx="3" fill="#dff7ec" opacity=".85" transform="rotate(17 113 265)"/><path d="M853 420 Q855 300 910 294 Q964 300 966 420Z" fill="#121019"/><circle cx="910" cy="263" r="24" fill="#121019"/><path d="M44 420 Q46 279 95 274 Q145 279 146 420Z" fill="#121019"/><circle cx="95" cy="246" r="21" fill="#121019"/><path d="M1489 420 Q1491 286 1547 281 Q1603 286 1604 420Z" fill="#121019"/><circle cx="1547" cy="249" r="24" fill="#121019"/><rect x="1575" y="110" width="19" height="176" rx="9" fill="#121019" transform="rotate(25 1584 277)"/><path d="M714 420 Q716 327 773 321 Q831 327 833 420Z" fill="#08070c"/><circle cx="773" cy="288" r="25" fill="#08070c"/><rect x="802" y="144" width="19" height="183" rx="10" fill="#08070c" transform="rotate(15 812 317)"/><path d="M765 420 Q767 354 827 348 Q887 354 889 420Z" fill="#08070c"/><circle cx="827" cy="314" r="26" fill="#08070c"/><rect x="777" y="163" width="20" height="191" rx="10" fill="#08070c" transform="rotate(-20 787 344)"/><rect x="778" y="141" width="18" height="30" rx="3" fill="#dff7ec" opacity=".85" transform="rotate(-20 787 344)"/><path d="M975 420 Q976 349 1034 343 Q1092 349 1094 420Z" fill="#08070c"/><circle cx="1034" cy="310" r="25" fill="#08070c"/><path d="M1404 420 Q1406 334 1470 327 Q1533 334 1535 420Z" fill="#08070c"/><circle cx="1470" cy="292" r="27" fill="#08070c"/><path d="M733 420 Q736 349 804 342 Q873 349 875 420Z" fill="#08070c"/><circle cx="804" cy="303" r="30" fill="#08070c"/><path d="M1162 420 Q1164 332 1224 326 Q1284 332 1286 420Z" fill="#08070c"/><circle cx="1224" cy="292" r="26" fill="#08070c"/><rect x="1174" y="142" width="20" height="190" rx="10" fill="#08070c" transform="rotate(-9 1184 322)"/><path d="M1101 420 Q1103 359 1179 352 Q1255 359 1257 420Z" fill="#08070c"/><circle cx="1179" cy="309" r="33" fill="#08070c"/><path d="M227 420 Q229 341 298 334 Q366 341 368 420Z" fill="#08070c"/><circle cx="298" cy="295" r="30" fill="#08070c"/><path d="M1101 420 Q1103 356 1166 350 Q1229 356 1231 420Z" fill="#08070c"/><circle cx="1166" cy="314" r="27" fill="#08070c"/><rect x="1113" y="157" width="21" height="200" rx="11" fill="#08070c" transform="rotate(-10 1124 346)"/><rect x="1114" y="134" width="19" height="32" rx="3" fill="#dff7ec" opacity=".85" transform="rotate(-10 1124 346)"/><path d="M244 420 Q247 358 315 351 Q384 358 386 420Z" fill="#08070c"/><circle cx="315" cy="312" r="30" fill="#08070c"/><path d="M695 420 Q697 355 766 348 Q835 355 838 420Z" fill="#08070c"/><circle cx="766" cy="309" r="30" fill="#08070c"/><rect x="709" y="136" width="23" height="219" rx="12" fill="#08070c" transform="rotate(-23 720 344)"/><path d="M1142 420 Q1145 334 1210 328 Q1276 334 1278 420Z" fill="#08070c"/><circle cx="1210" cy="290" r="28" fill="#08070c"/><path d="M451 420 Q453 362 525 355 Q597 362 600 420Z" fill="#08070c"/><circle cx="525" cy="314" r="31" fill="#08070c"/><rect x="561" y="134" width="24" height="228" rx="12" fill="#08070c" transform="rotate(20 573 350)"/><rect x="563" y="108" width="22" height="36" rx="3" fill="#dff7ec" opacity=".85" transform="rotate(20 573 350)"/><path d="M162 420 Q165 336 241 329 Q316 336 319 420Z" fill="#08070c"/><circle cx="241" cy="286" r="33" fill="#08070c"/><path d="M672 420 Q674 349 743 342 Q812 349 815 420Z" fill="#08070c"/><circle cx="743" cy="303" r="30" fill="#08070c"/><path d="M681 420 Q683 339 758 332 Q833 339 835 420Z" fill="#08070c"/><circle cx="758" cy="290" r="32" fill="#08070c"/><path d="M-59 420 Q-57 355 15 348 Q87 355 89 420Z" fill="#08070c"/><circle cx="15" cy="307" r="31" fill="#08070c"/><rect x="-45" y="127" width="24" height="228" rx="12" fill="#08070c" transform="rotate(-14 -33 343)"/><path d="M1273 420 Q1275 333 1335 327 Q1395 333 1397 420Z" fill="#08070c"/><circle cx="1335" cy="293" r="26" fill="#08070c"/><rect x="1285" y="142" width="20" height="191" rx="10" fill="#08070c" transform="rotate(-20 1295 323)"/><rect x="1286" y="120" width="18" height="30" rx="3" fill="#dff7ec" opacity=".85" transform="rotate(-20 1295 323)"/><path d="M798 420 Q800 335 873 328 Q945 335 948 420Z" fill="#08070c"/><circle cx="873" cy="287" r="31" fill="#08070c"/><path d="M1381 420 Q1383 356 1452 349 Q1521 356 1524 420Z" fill="#08070c"/><circle cx="1452" cy="309" r="30" fill="#08070c"/><path d="M1261 420 Q1263 338 1337 331 Q1410 338 1412 420Z" fill="#08070c"/><circle cx="1337" cy="289" r="32" fill="#08070c"/><rect x="1275" y="105" width="24" height="233" rx="12" fill="#08070c" transform="rotate(-22 1288 326)"/><path d="M904 420 Q907 337 978 330 Q1049 337 1052 420Z" fill="#08070c"/><circle cx="978" cy="289" r="31" fill="#08070c"/><rect x="918" y="111" width="24" height="226" rx="12" fill="#08070c" transform="rotate(-16 930 325)"/><rect x="920" y="85" width="21" height="36" rx="3" fill="#dff7ec" opacity=".85" transform="rotate(-16 930 325)"/></svg>
+    
+  </div>
+  <div class="in"><div class="t">
+        <figure class="photo"><img src="taye.jpg" alt="Taye on a friend's shoulders in the crowd at a John Summit concert, throwing a peace sign"></figure>
+  </div></div>
+</section>
+
+<!-- 2 EVERYONE HAD THE TATTOO -->
+<style>
+.arms{position:absolute;inset:0;z-index:1}
+.farm{position:absolute;bottom:-6%;width:clamp(90px,10vw,150px);height:var(--h);border-radius:999px 999px 0 0;background:linear-gradient(90deg,var(--d),var(--k) 38%,var(--k) 60%,var(--d));transform:rotate(var(--r));transform-origin:50% 100%;left:var(--x);box-shadow:0 0 40px rgba(0,0,0,.4)}
+.farm svg{position:absolute;left:14%;width:72%;top:30%;height:auto;aspect-ratio:120/140;opacity:.88}
+.farm::before{content:"";position:absolute;top:-9%;left:-12%;right:-12%;height:17%;border-radius:44% 44% 30% 30%;background:linear-gradient(90deg,var(--d),var(--k) 40%,var(--k) 62%,var(--d));box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)}
+.farm::after{content:"";position:absolute;top:13%;left:-2%;right:-2%;height:5%;background:var(--mint);border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.s.on .farm{animation:pump 1.2s ease-in-out infinite alternate}
+.farm:nth-child(2){animation-delay:.3s!important}.farm:nth-child(3){animation-delay:.6s!important}.farm:nth-child(4){animation-delay:.15s!important}.farm:nth-child(5){animation-delay:.45s!important}
+@keyframes pump{to{translate:0 -3%}}
+.s2 .in{align-content:start;padding-top:9vh;justify-items:center}
+.s2 h2{position:relative;z-index:6;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.pile{position:absolute;inset:0;z-index:3}
+.ph{position:absolute;left:var(--x);top:var(--y);height:var(--h);margin:0;transform:rotate(var(--r));box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.ph img{display:block;height:100%;width:auto}
+.ph.print{background:#f6f6f2;padding:clamp(5px,.7vw,10px);border-radius:4px}
+.ph.print img{border-radius:2px}
+.ph.wide{height:auto;width:var(--w)}.ph.wide img{width:100%;height:auto}
+.js .s2 .ph{opacity:0;transform:rotate(calc(var(--r) * 2.5)) translateY(60px) scale(1.12);transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .s2.on .ph{opacity:1;transform:rotate(var(--r))}
+.js .s2.on .ph:nth-child(2){transition-delay:.35s}.js .s2.on .ph:nth-child(3){transition-delay:.7s}.js .s2.on .ph:nth-child(4){transition-delay:1.05s}.js .s2.on .ph:nth-child(5){transition-delay:1.4s}
+@media(max-width:760px){.ph{height:calc(var(--h) * .62)}.ph.wide{width:calc(var(--w) * 1.9)}
+.ph:nth-child(1){--x:2%!important;--y:22%!important}.ph:nth-child(2){--x:46%!important;--y:20%!important}.ph:nth-child(3){--x:4%!important;--y:52%!important}.ph:nth-child(4){--x:4%!important;--y:46%!important}.ph:nth-child(5){--x:40%!important;--y:66%!important}}
+</style>
+<section class="s s2 dark" data-d="5" data-p="0,30,.6,0,0,0" data-n="Everywhere he looked, people had the same tattoo. Minted.">
+  <div class="concert">
+    <div class="beam" style="--x:30%;--r:18deg;--c:rgba(127,227,184,.5)"></div>
+    <div class="beam" style="--x:70%;--r:-18deg;--c:rgba(170,120,255,.5);animation-duration:6s"></div>
+  </div>
+  <div class="pile" aria-label="Photos from the crowd showing the same Minted John Summit tattoo">
+    <figure class="ph print" style="--x:.7%;--y:12%;--h:52vh;--r:-6deg"><img src="p5.jpg" alt="Line outside the venue with the tattoo on several arms"></figure>
+    <figure class="ph" style="--x:26%;--y:11%;--h:50vh;--r:4deg"><img src="p2.jpg" alt="Polaroid of a peace sign with the tattoo on the wrist"></figure>
+    <figure class="ph" style="--x:70%;--y:14%;--h:52vh;--r:-4deg"><img src="p3.jpg" alt="Polaroid of a man near the water station with the tattoo on his calf"></figure>
+    <figure class="ph print wide" style="--x:2.5%;--y:53%;--w:29vw;--r:3deg"><img src="p4.jpg" alt="Digital camera photo of the crowd with the tattoo on several people, dated 12 12 26"></figure>
+    <figure class="ph print" style="--x:45%;--y:38%;--h:48vh;--r:-3deg"><img src="p1.jpg" alt="Raised forearm with the tattoo, VIP wristband, concert stage behind"></figure>
+  </div>
+  <div class="in C"><div class="t">
+  </div></div>
+</section>
+
+<!-- 3 HE LOOKED IT UP -->
+<style>
+.s3 .in{grid-template-columns:1fr;justify-items:center;gap:clamp(24px,6vw,90px);align-items:center}
+.s3 .t{display:contents}
+.iph{width:min(350px,82vw);height:min(82vh,740px);border-radius:52px;border:11px solid #161616;background:#fff;position:relative;overflow:hidden;box-shadow:0 0 0 2px #3a3a3a,0 40px 90px rgba(0,0,0,.3);justify-self:center;color:#202124;text-align:left;font:14px/1.35 -apple-system,"SF Pro Text",Roboto,Arial,sans-serif}
+.iph .isl{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000;z-index:5}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 6px 30px;font-weight:600;font-size:14px}
+.sbar i{display:inline-flex;gap:5px;align-items:center}
+.sbar b{display:inline-block;width:24px;height:11px;border:1.5px solid #202124;border-radius:3px;position:relative}
+.sbar b::after{content:"";position:absolute;inset:1.5px;right:5px;background:#202124;border-radius:1px}
+.feed{position:absolute;top:44px;bottom:0;left:0;right:0;overflow:hidden;display:flex;flex-direction:column}
+.body{position:relative;flex:1;overflow:hidden}
+.pall,.pimg{position:absolute;inset:0}
+.pimg{opacity:0;padding:8px 8px 0}
+.s.on .pall{animation:pOut .3s 2s forwards}.s.on .pimg{animation:pIn .35s 2.05s forwards}
+@keyframes pOut{to{opacity:0}}@keyframes pIn{to{opacity:1}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.grid>div{display:grid;gap:9px}
+.grid figure{margin:0}
+.grid img{width:100%;display:block;border-radius:10px;background:#eee}
+.grid figcaption{font-size:10px;line-height:1.25;color:#4d5156;padding:3px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid figcaption b{display:block;font-weight:500;color:#202124;font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
+.s.on .grid{animation:gscroll 2.6s 2.25s cubic-bezier(.45,0,.3,1) forwards}
+@keyframes gscroll{to{transform:translateY(calc(-100% + var(--vis,400px)))}}
+.tabs .t-img{position:relative}
+.tap{position:absolute;left:50%;top:40%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(32,33,36,.22);transform:scale(0);opacity:0}
+.s.on .tap{animation:tap .5s 1.65s}
+@keyframes tap{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.3);opacity:0}}
+.s.on .tabs .t-all{animation:tOff .01s 1.9s forwards}.s.on .tabs .t-img{animation:tOn .01s 1.9s forwards}
+@keyframes tOff{to{color:#5f6368;border-bottom-color:transparent;font-weight:400}}
+@keyframes tOn{to{color:#1a73e8;border-bottom-color:#1a73e8;font-weight:600}}
+.top{padding:6px 14px 0}
+.sbox{display:flex;align-items:center;gap:10px;border-radius:24px;box-shadow:0 1px 6px rgba(32,33,36,.28);padding:11px 14px;font-size:15px}
+.sbox svg{width:16px;flex:none}
+.typed{display:inline-block;overflow:hidden;white-space:nowrap;border-right:2px solid #1a73e8;max-width:0;vertical-align:bottom;padding-right:1px}
+.s.on .typed{animation:type 1s steps(13) .3s forwards,blink .6s step-end 6}
+@keyframes type{to{max-width:7.5em}}@keyframes blink{50%{border-color:transparent}}
+.tabs{display:flex;gap:18px;padding:12px 4px 0;font-size:13px;color:#5f6368;border-bottom:1px solid #ebebeb;white-space:nowrap}
+.tabs span{padding-bottom:9px;border-bottom:3px solid transparent}.tabs .on{color:#1a73e8;border-bottom-color:#1a73e8;font-weight:600}
+.cnt{font-size:11.5px;color:#70757a;padding:8px 18px 2px}
+.r{padding:10px 18px 12px;border-bottom:8px solid #f1f3f4;opacity:0;transform:translateY(12px);transition:.5s}
+.s.on .r{opacity:1;transform:none}
+.s.on .r:nth-of-type(1){transition-delay:1.75s}.s.on .r:nth-of-type(2){transition-delay:1.95s}.s.on .r:nth-of-type(3){transition-delay:2.15s}
+.site{display:flex;gap:9px;align-items:center;margin-bottom:5px}
+.fav{width:26px;height:26px;border-radius:50%;background:#111;display:grid;place-items:center;flex:none}
+.fav svg{width:9px;fill:var(--mint)}
+.site b{display:block;font-size:13px;font-weight:500;color:#202124}
+.site span{font-size:11.5px;color:#4d5156}
+.r h4{margin:2px 0 4px;font-size:17px;font-weight:400;color:#1a0dab;line-height:1.25}
+.r p{margin:0;font-size:13px;color:#4d5156}
+.r p em{font-style:normal;font-weight:700;color:#202124}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:9px}
+.links span{font-size:13px;color:#1a0dab;border-top:1px solid #ebebeb;padding-top:6px}
+.r .lab{font-size:16px;color:#202124;margin-bottom:8px;display:block}
+.imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:12px;overflow:hidden}
+.imgs div{aspect-ratio:3/4;overflow:hidden;background:#eee;position:relative}
+.imgs img{width:100%;height:100%;object-fit:cover;display:block}
+.imgs .bt{background:var(--mint)}.imgs .bt img{object-fit:contain;padding:6px 0}
+.paa div{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #ebebeb;font-size:13.5px}
+.paa div::after{content:"";width:7px;height:7px;border-right:1.5px solid #5f6368;border-bottom:1.5px solid #5f6368;transform:rotate(45deg);margin:2px 4px 0 10px;flex:none}
+.urlbar{position:absolute;left:0;right:0;bottom:0;padding:8px 14px 18px;background:rgba(246,246,246,.94);backdrop-filter:blur(10px);border-top:1px solid #e3e3e3;z-index:4}
+.urlbar div{background:#e6e6e8;border-radius:12px;padding:9px;text-align:center;font-size:13px;color:#202124}
+.swap{display:grid}.swap>span{grid-area:1/1}.swap .b{opacity:0}
+.s3.on .swap .a{animation:swOut .35s 1.9s forwards}.s3.on .swap .b{animation:swIn .5s 2.05s forwards}
+@keyframes swOut{to{opacity:0;transform:translateY(-14px)}}@keyframes swIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(min-width:761px){.iph{zoom:1.22;height:calc(min(88vh,900px) / 1.22)}.iph .grid{--vis:480px}}
+@media(max-width:760px){.s3 .in{grid-template-columns:1fr}.iph{height:min(70vh,620px)}}
+</style>
+<section class="s s3" data-d="5" data-p="0,30,.6,0,0,0" data-n="So he looked it up. Turns out, Minted is all over LA.">
+  <div class="in"><div class="t">
+    <div class="iph" aria-label="Phone showing search results for minted tattoo">
+      <div class="isl"></div>
+      <div class="sbar"><span>11:47</span><i><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 2.2c2.1 0 4 .8 5.4 2.1l1.1-1.1A9.2 9.2 0 0 0 7.5.6 9.2 9.2 0 0 0 1 3.2l1.1 1.1a7.6 7.6 0 0 1 5.4-2.1Zm0 3.2c1.2 0 2.3.4 3.1 1.2l1.1-1.1a6 6 0 0 0-8.4 0l1.1 1.1c.8-.8 1.9-1.2 3.1-1.2Zm0 3.2-1.6 1.6 1.6 1.6 1.6-1.6-1.6-1.6Z"/></svg><b></b></i></div>
+      <div class="feed">
+        <div class="top">
+          <div class="sbox"><svg viewBox="0 0 24 24"><path fill="#5f6368" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z"/></svg><span class="typed">minted tattoo</span></div>
+          <div class="tabs"><span class="on t-all">All</span><span class="t-img">Images<i class="tap"></i></span><span>Videos</span><span>News</span><span>Shopping</span></div>
+        </div>
+        <div class="body">
+          <div class="pall">
+        <div class="cnt">About 1,240,000 results</div>
+        <div class="r">
+          <div class="site"><div class="fav"><svg viewBox="0 0 20 28"><path d="M10 0C10 0 0 13 0 19a10 10 0 0 0 20 0C20 13 10 0 10 0Z"/></svg></div><div><b>Minted</b><span>drinkminted.com › tattoos</span></div></div>
+          <h4>Minted — Recycled LA Water. Peel the Label, Wear the Tattoo.</h4>
+          <p>Every bottle's black band peels off into a temporary tattoo. <em>John Summit</em> × <em>Minted</em>: Los Angeles, 12.12.26. 3x purified, made in LA.</p>
+          <div class="links"><span>Event tattoo drops</span><span>Where to buy</span><span>How it's purified</span><span>Our water</span></div>
+        </div>
+        <div class="r paa">
+          <span class="lab">People also ask</span>
+          <div>Is Minted water actually recycled?</div>
+          <div>How do I get a Minted tattoo?</div>
+          <div>Is recycled water safe to drink?</div>
+        </div>
+          </div>
+          <div class="pimg"><div class="grid"><div><figure><img src="ad7.jpg" alt=""><figcaption><b>Yes, it's recycled water. #BackAgain</b>drinkminted.com</figcaption></figure><figure><img src="ad9.jpg" alt=""><figcaption><b>Minted bus shelter ad by USC</b>instagram.com</figcaption></figure><figure><img src="ad5.jpg" alt=""><figcaption><b>The label comes off. The tattoo stays on.</b>behance.net</figcaption></figure><figure><img src="ad3.jpg" alt=""><figcaption><b>PEEL. WEAR. RECYCLE. wheatpastes on Melrose</b>reddit.com › r/LosAngeles</figcaption></figure><figure><img src="ad2.jpg" alt=""><figcaption><b>Same drop. Second life.</b>pinterest.com</figcaption></figure></div><div><figure><img src="ad1.jpg" alt=""><figcaption><b>Back again. Minted print campaign</b>drinkminted.com › campaign</figcaption></figure><figure><img src="ad6.jpg" alt=""><figcaption><b>freshly minted. billboard on Sunset</b>adsoftheworld.com</figcaption></figure><figure><img src="ad4.jpg" alt=""><figcaption><b>Sí, es reciclada. Boyle Heights bench</b>x.com</figcaption></figure><figure><img src="ad8.jpg" alt=""><figcaption><b>LA's own water. 7th St/Metro Center</b>tiktok.com</figcaption></figure></div></div></div>
+        </div>
+      </div>
+      <div class="urlbar"><div>search · minted tattoo</div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 4 REVEAL -->
+<style>
+.hero-word{position:absolute;inset:0;display:grid;place-items:center;z-index:0;font-size:clamp(90px,25vw,400px);color:var(--ink)}
+.s4 .in{align-content:end;padding-bottom:7vh}
+.s4 .t{display:flex;justify-content:space-between;align-items:end;gap:24px;width:100%}
+.s4 .big{font-size:clamp(26px,2.8vw,40px);font-weight:900;line-height:1.08;margin:0}
+.var{display:flex;gap:10px;flex-wrap:wrap}
+.var>span{display:flex;align-items:center;justify-content:center;width:132px;height:72px;border-radius:12px}
+.var img{width:76%;height:auto;display:block}
+@media(max-width:760px){.hero-word{align-items:start;padding-top:18vh}.s4 .in{align-content:start;padding-top:36vh}.s4 .t{flex-direction:column;align-items:start}.var>span{width:96px;height:54px}}
+</style>
+<section class="s s4" data-d="5" data-p="0,4,1,0,1,0" data-n="Minted is LA&#x27;s own recycled water. Purified three times. Made here.">
+  <div class="hero-word" aria-hidden="true"><span class="logo">Minted</span></div>
+  <div class="in"><div class="t">
+    <p class="big">Recycled.<br><span class="hl">3x purified.</span></p>
+      </div></div>
+</section>
+
+<!-- 5 PEEL -->
+<section class="s mintbg s5" data-d="5" data-p="0,2,.95,0,1,1,.9" data-n="And that tattoo? It&#x27;s the label. Peel the band, wear it.">
+  <div class="in C"><div class="t">
+    
+  </div></div>
+</section>
+
+<!-- 7 SOCIAL -->
+<style>
+.socials{display:flex;gap:clamp(18px,4vw,56px);align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.tt{width:min(250px,62vw);aspect-ratio:9/19;border-radius:38px;border:10px solid #222;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);background:#2b2118;text-align:left}
+.scene{position:absolute;inset:0;background:linear-gradient(#5b4636 0 55%,#3a2c22 55%)}
+.cups{position:absolute;left:0;right:0;bottom:30%;display:flex;justify-content:center;gap:22px}
+.cup{width:52px;height:74px;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(220,240,255,.75) 40%,rgba(255,255,255,.3));clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}
+.cap{position:absolute;left:12px;right:12px;top:20%;text-align:center;font-weight:900;font-size:17px;line-height:1.15;opacity:0}
+.cap span{background:#fff;color:#111;padding:2px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.endc{position:absolute;inset:0;background:var(--mint);display:grid;place-items:center;opacity:0}
+.endc img{height:72%}
+.endc p{position:absolute;bottom:6%;left:0;right:0;text-align:center;font-weight:900;margin:0;color:#111}
+.ui{position:absolute;right:10px;bottom:22%;display:grid;gap:14px;z-index:3}
+.ui i{display:block;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.85)}
+.meta{position:absolute;left:12px;right:50px;bottom:12px;color:#fff;font-size:12px;line-height:1.3;z-index:3}
+.s.on .cap.c1{animation:cap 4.5s infinite}.s.on .cap.c2{animation:cap 4.5s 1.5s infinite}.s.on .endc{animation:cap 4.5s 3s infinite}
+@keyframes cap{0%{opacity:0}4%,30%{opacity:1}34%,100%{opacity:0}}
+.tk{width:min(290px,66vw);aspect-ratio:9/19.5;border-radius:40px;border:10px solid #111;outline:2px solid #333;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);background:#000;text-align:left;color:#fff;font:13px/1.3 -apple-system,"SF Pro Text",Roboto,Arial,sans-serif;--nav:48px}
+.tk-playbtn{display:none;position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:4;width:64px;height:64px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:26px;cursor:pointer}.tk-playbtn.show{display:block}
+.tk video{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--nav));object-fit:cover;background:#000}
+.tk-grad{position:absolute;left:0;right:0;bottom:var(--nav);height:26%;background:linear-gradient(transparent,rgba(0,0,0,.5));z-index:1;pointer-events:none}
+.tk-top{position:absolute;top:26px;left:0;right:0;display:flex;justify-content:center;gap:12px;align-items:center;font-size:11.5px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.5);z-index:2}
+.tk-top span{color:rgba(255,255,255,.7)}.tk-top b{position:relative}.tk-top b::after{content:"";position:absolute;left:28%;right:28%;bottom:-4px;height:2px;background:#fff;border-radius:2px}
+.tk-top svg{position:absolute;right:12px;width:15px}
+.tk-rail{position:absolute;right:7px;bottom:calc(var(--nav) + 30px);display:grid;gap:10px;justify-items:center;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.tk-rail>div{display:grid;justify-items:center;gap:1px;font-size:10px;font-weight:600}
+.tk-rail svg{width:24px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.tk-av{width:36px;height:36px;border-radius:50%;background:#111;border:1.5px solid #fff;display:grid!important;place-items:center;position:relative;margin-bottom:8px}
+.tk-av svg{width:13px!important;fill:var(--mint)}
+.tk-av i{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:#fe2c55;font:700 12px/15px Arial;text-align:center;font-style:normal}
+.tk-disc{width:29px;height:29px;border-radius:50%;background:radial-gradient(#333 30%,#111 31%);border:6px solid #222;display:grid!important;place-items:center;animation:spin 4s linear infinite}
+.tk-disc svg{width:9px!important;fill:var(--mint)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tk-meta{position:absolute;left:10px;right:56px;bottom:calc(var(--nav) + 8px);z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.tk-meta b{font-size:11.5px}.tk-date{color:rgba(255,255,255,.75);font-size:10px}
+.tk-meta p{margin:2px 0 4px;font-size:10px;line-height:1.3;max-width:none}.tk-meta em{font-style:normal;font-weight:700}
+.tk-snd{display:flex;gap:5px;align-items:center;font-size:9.5px}.tk-snd svg{width:10px;flex:none}
+.tk-mq{overflow:hidden;white-space:nowrap;width:120px}.tk-mq span{display:inline-block;animation:mqs 7s linear infinite}
+@keyframes mqs{to{transform:translateX(-50%)}}
+.tk-prog{position:absolute;left:0;right:0;bottom:var(--nav);height:2px;background:rgba(255,255,255,.25);z-index:2}.tk-prog i{display:block;height:100%;width:0;background:#fff}
+.tk-nav{position:absolute;left:0;right:0;bottom:0;height:var(--nav);background:#000;display:flex;justify-content:space-around;align-items:center;font-size:9.5px;z-index:2}
+.tk-nav span{display:grid;justify-items:center;gap:2px;color:rgba(255,255,255,.85)}.tk-nav svg{width:20px}
+.tk-plus i{display:block;width:38px;height:25px;border-radius:7px;background:#fff;color:#000;font:700 20px/25px Arial;text-align:center;font-style:normal;box-shadow:-3px 0 0 #25f4ee,3px 0 0 #fe2c55}
+.ig{width:min(330px,80vw);background:#fff;color:#000;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);text-align:left;font:13px/1.35 -apple-system,"SF Pro Text",Roboto,Arial,sans-serif}
+.ig header{display:flex;align-items:center;gap:9px;padding:9px 11px}
+.ig .av{width:32px;height:32px;border-radius:50%;background:#0b0b0b;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #d62976}
+.ig .av img{width:74%;height:auto;display:block}
+.ig .who{display:grid;line-height:1.2}.ig .who b{font-size:13px;display:flex;align-items:center;gap:4px}.ig .who span{font-size:11px;color:#262626}
+.ig .vf{width:12px;height:12px}.ig .dots{margin-left:auto;font-size:10px;letter-spacing:1px;color:#262626}
+.igimg{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ddd}
+.igtrack{display:flex;width:300%;height:100%}.igtrack img{width:33.3334%;height:100%;object-fit:cover;display:block;flex:none}
+.s.on .igtrack{animation:igcar 4.2s .6s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes igcar{0%,24%{transform:none}30%,62%{transform:translateX(-33.3334%)}68%,100%{transform:translateX(-66.6667%)}}
+.igimg .cnt{display:grid}.igimg .cnt i{grid-area:1/1;font-style:normal;opacity:0}.igimg .cnt i:first-child{opacity:1}
+.s.on .igimg .cnt i:nth-child(1){animation:igc1 4.2s .6s step-end forwards}.s.on .igimg .cnt i:nth-child(2){animation:igc2 4.2s .6s step-end forwards}.s.on .igimg .cnt i:nth-child(3){animation:igc3 4.2s .6s step-end forwards}
+@keyframes igc1{0%{opacity:1}27%,100%{opacity:0}}@keyframes igc2{0%{opacity:0}27%{opacity:1}65%,100%{opacity:0}}@keyframes igc3{0%,27%{opacity:0}65%,100%{opacity:1}}
+.igdots{display:flex;justify-content:center;gap:5px;height:0;position:relative;top:-16px;z-index:2}.igdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 0 3px rgba(0,0,0,.3)}
+.igdots i:first-child{background:#fff}
+.s.on .igdots i:nth-child(1){animation:igc1d 4.2s .6s step-end forwards}.s.on .igdots i:nth-child(2){animation:igc2d 4.2s .6s step-end forwards}.s.on .igdots i:nth-child(3){animation:igc3d 4.2s .6s step-end forwards}
+@keyframes igc1d{0%{background:#fff}27%,100%{background:rgba(255,255,255,.5)}}@keyframes igc2d{0%{background:rgba(255,255,255,.5)}27%{background:#fff}65%,100%{background:rgba(255,255,255,.5)}}@keyframes igc3d{0%,27%{background:rgba(255,255,255,.5)}65%,100%{background:#fff}}
+.igimg .cnt{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:3px 8px;border-radius:12px}
+.acts{display:flex;align-items:center;gap:13px;padding:9px 11px 4px;font-size:12.5px;font-weight:600}
+.acts span{display:flex;align-items:center;gap:5px}.acts svg{width:22px;height:22px;fill:none;stroke:#000;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.acts .sv{margin-left:auto}
+.ig .cpt{padding:2px 11px 0;font-size:12.5px}.ig .cpt b{font-weight:600}.ig .cpt a{color:#00376b}
+.ig .igm{padding:4px 11px 11px;font-size:12px;color:#737373}.ig .igm small{font-size:10px;text-transform:uppercase;letter-spacing:.2px}
+.small{font-size:13px;color:#a9a9a2;margin-top:14px}
+</style>
+<section class="s dark s6z" data-d="5" data-p="28,194,14,0,1,0,1" data-n="Then everyone started posting. #GotMinted. Blind taste tests nobody can pass.">
+  <div class="in C"><div class="t">
+    <h2><span class="hl">#GotMinted</span></h2>
+    <div class="socials">
+      <div class="ig" aria-label="Instagram post from drinkminted featuring Marlon">
+        <header><i class="av"><img src="logo-white.png" alt=""></i><div class="who"><b>drinkminted <svg class="vf" viewBox="0 0 40 40"><path fill="#0095f6" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Z"/><path fill="#fff" d="m17.2 27.1-6-6 2.3-2.3 3.7 3.7 8.9-8.9 2.3 2.3z"/></svg></b><span>Los Angeles, California</span></div><span class="dots">•••</span></header>
+        <div class="igimg"><div class="igtrack"><img src="marlon.jpg" alt="Marlon holding a Minted bottle toward the camera"><img src="marlon2.jpg" alt="Marlon with arms crossed holding a Minted bottle"><img src="marlon3.jpg" alt="Marlon drinking from a Minted bottle"></div><span class="cnt"><i>1/3</i><i>2/3</i><i>3/3</i></span></div><div class="igdots"><i></i><i></i><i></i></div>
+        <div class="acts">
+          <span><svg viewBox="0 0 24 24"><path d="M16.8 3.5c-2 0-3.6 1-4.8 2.7-1.2-1.7-2.8-2.7-4.8-2.7C4.1 3.5 2 6 2 9c0 5.4 7.6 10.4 10 11.5 2.4-1.1 10-6.1 10-11.5 0-3-2.1-5.5-5.2-5.5Z" fill="#ff3040" stroke="#ff3040"/></svg>24.6K</span>
+          <span><svg viewBox="0 0 24 24"><path d="M20.7 16.9A9.5 9.5 0 1 0 17 20.6L22 22Z"/></svg>318</span>
+          <span><svg viewBox="0 0 24 24"><path d="M19 7H6.5a3 3 0 0 0-3 3v1.5M5 17h12.5a3 3 0 0 0 3-3v-1.5M16 4l3 3-3 3M8 20l-3-3 3-3"/></svg>1,204</span>
+          <span><svg viewBox="0 0 24 24"><path d="M22 3 9.2 10.1M22 3l-7 18-3.8-8.9L2 9.6Z"/></svg>2,087</span>
+          <span class="sv"><svg viewBox="0 0 24 24"><path d="M19 21 12 15.8 5 21V3h14Z"/></svg></span>
+        </div>
+        <div class="cpt"><b>drinkminted</b> Same drop. Second life. 💧 Marlon got minted. Peel the band, wear the tattoo, drink LA's own water. <a>#GotMinted</a> <a>#FreshlyMinted</a> <a>#BackAgain</a></div>
+        <div class="igm">View all 318 comments<br><small>December 12</small></div>
+      </div>
+      <div class="tk" aria-label="TikTok video from Mint Water: blind water taste test">
+        <video id="tkv" src="tiktok.mp4" poster="tiktok-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <div class="tk-grad"></div>
+        <div class="tk-top"><span>Following</span><b>For You</b><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+        <div class="tk-rail">
+          <div class="tk-av"><svg viewBox="0 0 20 28"><path d="M10 0C10 0 0 13 0 19a10 10 0 0 0 20 0C20 13 10 0 10 0Z"/></svg><i>+</i></div>
+          <div><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.8 1.3 5.3 3.2 1.5-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21Z" fill="#fff"/></svg><span>128.4K</span></div>
+          <div><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6L4.6 21l4.6-2.4c.9.2 1.8.4 2.8.4 5.5 0 10-3.6 10-8s-4.5-8-10-8Z" fill="#fff"/><circle cx="8" cy="11" r="1.3" fill="#555"/><circle cx="12" cy="11" r="1.3" fill="#555"/><circle cx="16" cy="11" r="1.3" fill="#555"/></svg><span>2,341</span></div>
+          <div><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z" fill="#fff"/></svg><span>18.2K</span></div>
+          <div><svg viewBox="0 0 24 24"><path d="M13 4v4.5C6.5 9 3 13 2.5 20c2.2-3.4 5.4-5 10.5-5v4.5L21.5 12 13 4Z" fill="#fff"/></svg><span>9,870</span></div>
+          <div class="tk-disc"><svg viewBox="0 0 20 28"><path d="M10 0C10 0 0 13 0 19a10 10 0 0 0 20 0C20 13 10 0 10 0Z"/></svg></div>
+        </div>
+        <div class="tk-meta">
+          <b>Mint Water</b><span class="tk-date"> · 12-14</span>
+          <p>blind water taste test 💧 one of these is recycled LA water 👀 <em>#FreshlyMinted</em> <em>#GotMinted</em> <em>#usc</em></p>
+          <div class="tk-snd"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" fill="none" stroke="#fff" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="#fff"/><circle cx="18" cy="16" r="3" fill="#fff"/></svg><div class="tk-mq"><span>original sound - Mint Water · original sound - Mint Water · </span></div></div>
+        </div>
+        <div class="tk-prog"><i id="tkp"></i></div>
+        <nav class="tk-nav"><span><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3V11Z" fill="#fff"/></svg>Home</span><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M2 20c0-3.9 3.1-6 7-6s7 2.1 7 6" fill="none" stroke="#fff" stroke-width="2"/></svg>Friends</span><span class="tk-plus"><i>+</i></span><span><svg viewBox="0 0 24 24"><path d="M3 5h18v12H8l-5 4V5Z" fill="none" stroke="#fff" stroke-width="2"/></svg>Inbox</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M3.5 21c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7" fill="none" stroke="#fff" stroke-width="2"/></svg>Profile</span></nav>
+      </div>
+    </div>
+    
+  </div></div>
+</section>
+
+<!-- 10 PARLOR -->
+<style>
+.s10 .in{grid-template-columns:1fr}
+.s10 .t{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(18px,2.4vw,32px)}
+.s10 h2{flex-basis:100%;text-align:center;font-size:clamp(34px,4.4vw,64px);margin:0}
+.runph{height:min(64vh,620px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);transform:rotate(-3deg);background:linear-gradient(160deg,#2a2f2d,#151817);position:relative}
+.runph img{width:100%;height:100%;object-fit:cover;display:block}
+.rp{height:min(62vh,600px);aspect-ratio:9/19.5;border-radius:42px;border:10px solid #111;outline:2px solid #333;background:#fff;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);color:#111;text-align:left;font:12px/1.3 -apple-system,"SF Pro Text",Roboto,Arial,sans-serif;transform:rotate(3deg)}
+.rp .isl{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:80px;height:23px;border-radius:14px;background:#000;z-index:5}
+.rp .scan{position:absolute;inset:0;background:#000;z-index:3;display:grid;place-items:center;overflow:hidden}
+.rp .scan img{width:100%;height:100%;object-fit:contain;display:block}
+.s.on .rp .scan img{animation:shake 1.4s ease-in-out}
+@keyframes shake{0%{transform:scale(1.06) translate(2%,1%) rotate(-1deg)}40%{transform:scale(1.02) translate(-1%,0) rotate(.5deg)}100%{transform:none}}
+.rp .tapdot{position:absolute;left:50%;top:21%;width:34px;height:34px;margin:-17px;border-radius:50%;background:rgba(255,255,255,.55);opacity:0}
+.s.on .rp .tapdot{animation:tapd .45s 1.25s}
+@keyframes tapd{0%{opacity:0;transform:scale(.5)}40%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}
+.rp .scan i{width:46%;aspect-ratio:1;border:3px solid #ffd60a;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
+.rp .scan b{position:absolute;bottom:18%;background:#ffd60a;color:#000;font-size:11px;padding:5px 10px;border-radius:20px}
+.s.on .rp .scan{animation:scanOut .35s 1.55s forwards}
+@keyframes scanOut{to{opacity:0;visibility:hidden}}
+.rp .res{position:absolute;inset:0;padding:40px 14px 14px;display:grid;align-content:start;gap:9px;background:#f4f6f5}
+.s.on .rp .res>*{animation:rup .5s both}.s.on .rp .res>*:nth-child(2){animation-delay:2.0s}.s.on .rp .res>*:nth-child(3){animation-delay:2.15s}.s.on .rp .res>*:nth-child(4){animation-delay:2.3s}.s.on .rp .res>*:nth-child(5){animation-delay:2.45s}.s.on .rp .res>*:nth-child(6){animation-delay:2.6s}.s.on .rp .res>*:nth-child(1){animation-delay:1.9s}
+@keyframes rup{from{opacity:0;transform:translateY(12px)}}
+.rp .hd{display:flex;align-items:center;gap:7px;font-size:11px;color:#555}.rp .hd img{width:42px;background:#0b0b0b;border-radius:7px;padding:5px}
+.rp .card{background:#fff;border-radius:14px;padding:11px 12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.rp .lbl{font-size:10px;color:#777;text-transform:uppercase;letter-spacing:.04em}
+.rp .big{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.rp .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.rp .row3 b{display:block;font-size:14px}
+.rp .bars{display:flex;align-items:end;gap:3px;height:42px;margin-top:6px}.rp .bars i{flex:1;background:#7fe3b8;border-radius:2px}
+.rp .mint{background:#0b0b0b;color:#fff}.rp .mint .lbl{color:#7fe3b8}
+.rp .btn{background:#7fe3b8;color:#000;font-weight:700;text-align:center;border-radius:12px;padding:10px;font-size:12.5px}
+.rp .res2{position:absolute;inset:0}.rp .res2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.runs{display:grid;grid-template-columns:repeat(2,auto);gap:12px}
+.lam{background:radial-gradient(120% 90% at 50% 0%,#24346e 0%,#16204a 55%,#0e1533 100%)!important}
+.lam-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lam .st{position:absolute;width:160vmax;height:7vh;left:-30vmax;transform:rotate(-14deg);opacity:.9}
+.lam .st1{top:78%;background:#f15a29}.lam .st2{top:86%;background:#2bb7a3}.lam .st3{top:94%;background:#f6c343}
+.lam .d262{position:absolute;right:-2vw;top:8vh;font:900 clamp(160px,28vw,420px)/1 Figtree,Inter,sans-serif;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.08)}
+.lam .route{position:absolute;left:0;top:14%;width:100%;height:60%}
+.lam .arch{position:absolute;left:50%;top:9vh;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);background:#0b1230;border:3px solid #fff;border-radius:10px;padding:.5em 1.4em;color:#fff;font-family:Figtree,Inter,sans-serif;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.lam .arch strong{font-size:clamp(22px,2.6vw,40px);font-weight:900;letter-spacing:.18em}
+.lam .arch span{font-size:clamp(10px,.95vw,14px);font-weight:800;letter-spacing:.2em;color:#f6c343}
+.lam .mat{position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(90deg,#fff 0 18px,#0b1230 18px 36px)}
+.lam .in{position:relative;z-index:2;padding-top:17vh}
+.lam .runs img{border:4px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.lam8 .arch{top:2.2vh;padding:.35em 1.1em}.lam8 .arch strong{font-size:clamp(18px,2vw,30px)}
+.lam8 .in{padding-top:10vh;padding-bottom:1vh}.lam8 .phones .rp{height:min(86vh,820px,50vw);width:calc(min(86vh,820px,50vw) * 9 / 19.5)}
+@media(max-width:760px){.lam .arch span{display:none}.lam .in{padding-top:16vh}}
+.s10a .in{max-width:none}
+.s10a .runs{grid-template-columns:repeat(4,auto);gap:0;justify-content:center}.s10a .runs img+img{margin-left:-1.6vw}
+.s10a .runs img{height:min(72vh,38vw);width:auto;aspect-ratio:2/3;border-radius:16px}
+.s10a .runs img:nth-child(1){object-position:45% 50%}.s10a .runs img:nth-child(2){object-position:50% 50%}.s10a .runs img:nth-child(3){object-position:60% 50%}.s10a .runs img:nth-child(4){object-position:70% 50%}
+@media(max-width:760px){.s10a .runs{grid-template-columns:repeat(2,auto)}.s10a .runs img{height:36vh;width:auto}}
+.runs img{height:min(26vh,240px,16vw);aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:block}
+.runs img:nth-child(1){rotate:-3deg}.runs img:nth-child(2){rotate:2deg}.runs img:nth-child(3){rotate:2deg}.runs img:nth-child(4){rotate:-2deg}
+.s.on .runs img{animation:rsIn .55s both}.s.on .runs img:nth-child(2){animation-delay:.15s}.s.on .runs img:nth-child(3){animation-delay:.3s}.s.on .runs img:nth-child(4){animation-delay:.45s}
+.phones{display:flex;gap:clamp(10px,1.2vw,16px);align-items:center}
+.phones .rp{transform:none;height:min(80vh,760px,47vw);width:calc(min(80vh,760px,47vw) * 9 / 19.5);flex:none;aspect-ratio:auto}
+.phones .rp:nth-child(2){transform:translateY(18px)}
+.s.on .phones .rp:nth-child(2){animation:rsIn .6s 2.1s both}.s.on .phones .rp:nth-child(3){animation:rsIn .6s 2.8s both}
+@keyframes rsIn{from{opacity:0;translate:0 40px}}
+@media(max-width:760px){.s10 .in{grid-template-columns:1fr;gap:14px}.runs{grid-template-columns:repeat(4,1fr);gap:6px;width:100%}.runs img{height:auto;width:100%}.runph{height:auto;width:70%}.phones{gap:6px}.phones .rp{height:calc(29vw * 19.5 / 9);width:29vw;border-width:5px;border-radius:20px}.rp .isl{width:30px;height:9px;top:4px}}
+</style>
+<section class="s s10 s10a dark lam" data-d="5" data-p="28,194,14,0,0,0,0" data-n="Now picture the LA Marathon. Every runner&#x27;s bottle comes with a QR tattoo.">
+  <div class="lam-bg" aria-hidden="true">
+    <i class="st st1"></i><i class="st st2"></i><i class="st st3"></i>
+    <b class="d262">26.2</b>
+    <svg class="route" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M960 40 C860 70 840 140 760 150 S620 110 540 150 S380 120 300 170 S120 210 40 270" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/></svg>
+    <div class="arch"><span>MILE 26.2</span><strong>FINISH</strong><span>LOS ANGELES · 2027</span></div>
+    <div class="mat"></div>
+  </div>
+  <div class="in"><div class="t">
+    <div class="runs">
+      <img src="runD.jpg" alt="QR tattoo and a Minted bottle at a water station">
+      <img src="runA.jpg" alt="Forearm with the Minted QR tattoo and a finisher medal">
+      <img src="runC.jpg" alt="Smiling runner at the finish showing her QR tattoo">
+      <img src="runB.jpg" alt="Runner scanning the tattoo on her arm with her phone">
+    </div>
+  </div></div>
+</section>
+
+<section class="s s10 dark lam lam8" data-d="5" data-p="0,30,.6,0,0,0" data-n="Scan your arm at the finish. Your time, your pace, your race.">
+  <div class="lam-bg" aria-hidden="true">
+    <i class="st st1"></i><i class="st st2"></i><i class="st st3"></i>
+    <b class="d262">26.2</b>
+    <div class="arch"><span>BIB 11842</span><strong>RESULTS</strong><span>NET 3:41:22</span></div>
+    <div class="mat"></div>
+  </div>
+  <div class="in"><div class="t">
+    <div class="phones">
+      <div class="rp" aria-label="Phone scanning the tattoo, then showing LA Marathon results">
+        <div class="isl"></div>
+        <div class="res2"><img src="run1.jpg" alt="Results screen: net time 3:41:22, pace and place"></div>
+        <div class="scan"><img src="scan.jpg" alt="iPhone camera scanning the QR tattoo, Safari banner to open minted.la"><span class="tapdot"></span></div>
+      </div>
+      <div class="rp"><div class="isl"></div><div class="res2"><img src="run2.jpg" alt="Splits screen with checkpoint times and course map"></div></div>
+      <div class="rp"><div class="isl"></div><div class="res2"><img src="run3.jpg" alt="Share screen with Instagram story card"></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 11 WHERE -->
+<style>
+.marq{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);z-index:0;overflow:hidden;display:grid;gap:2vh}
+.row{display:flex;gap:4vw;white-space:nowrap;font-weight:900;font-size:clamp(40px,8vw,120px);color:transparent;-webkit-text-stroke:1.5px #555;width:max-content;animation:mq 40s linear infinite}
+.row.b{animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-50%)}}
+.s11 .in{align-content:end;padding-bottom:7vh}
+.s11 .chips{justify-content:center;margin-top:6px}
+</style>
+<section class="s s11 dark" data-d="5" data-p="0,0,.75,0,1,0,.6" data-n="Same bottle, same price, from the corner store to Erewhon.">
+  <div class="marq" aria-hidden="true">
+    <div class="row">Boyle Heights · Bel Air · Compton · Silver Lake · Koreatown · Pacoima · Boyle Heights · Bel Air · Compton · Silver Lake · Koreatown · Pacoima ·</div>
+    <div class="row b">Venice · Crenshaw · Highland Park · Westwood · Watts · Los Feliz · Venice · Crenshaw · Highland Park · Westwood · Watts · Los Feliz ·</div>
+  </div>
+  <div class="in C"><div class="t">
+    
+  </div></div>
+</section>
+
+<!-- 12-13 WHEN -->
+<style>
+.tl .in{align-content:space-between;justify-items:center;text-align:center}
+.tl h2{font-size:clamp(36px,4.4vw,64px)}
+.tl .in{justify-items:center;text-align:center;align-content:center}
+.yr{font-weight:900;font-size:clamp(150px,27vw,420px);line-height:.8;letter-spacing:-.06em;color:var(--ink)}
+.s.on .yr{animation:rup .6s both}
+.years{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;position:relative}
+.years::before{content:"";position:absolute;left:12%;right:12%;top:16px;border-top:2px solid #bbb}
+.years div{position:relative;display:grid;justify-items:center;gap:4px;font-weight:700;font-size:16px;color:#8a8a84;transition:color .4s}
+.years i{width:32px;height:32px;border-radius:50%;background:#d6d6d0;outline:3px solid var(--paper);transition:background .4s,transform .4s}
+.years b{font-size:clamp(24px,3vw,42px);font-weight:900;line-height:1.05}
+.s.on .years .hot{color:var(--ink)}
+.s.on .years .hot i{background:var(--mint);transform:scale(1.25);outline-color:var(--ink)}
+.years div:nth-child(2),.years div:nth-child(2) i{transition-delay:.7s}.years div:nth-child(3),.years div:nth-child(3) i{transition-delay:1.3s}.years div:nth-child(4),.years div:nth-child(4) i{transition-delay:1.9s}
+@media(max-width:760px){.years{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.years::before{display:none}}
+</style>
+<section class="s tl" data-d="5" data-p="0,30,.46,0,0,0,0" data-n="We launch at the 2027 LA Marathon, right as LADWP&#x27;s recycling plant opens.">
+  <div class="in"><div class="t" style="display:contents">
+    <div class="yr">2027</div>
+    <h2>Launch at the <span class="hl">LA Marathon.</span></h2>
+  </div></div>
+</section>
+
+<section class="s tl" data-d="5" data-p="0,30,.46,0,0,0,0" data-n="So by 2032, when Pure Water hits every tap, LA&#x27;s already drinking it.">
+  <div class="in"><div class="t" style="display:contents">
+    <div class="yr">2032</div>
+    <h2>LA already <span class="hl">drinks it.</span></h2>
+  </div></div>
+</section>
+
+<!-- 14 CLOSE -->
+<style>
+.s14 h2{font-size:clamp(38px,4.8vw,68px)}
+.s14 .end{display:flex;flex-direction:column;align-items:start;gap:12px;margin-top:10px}
+.s14 .endlogo{width:clamp(200px,24vw,340px);height:auto;display:block;margin:6px 0 4px}
+.s14 button{font:700 15px Figtree,sans-serif;background:var(--mint);color:var(--ink);border:0;border-radius:99px;padding:12px 22px;min-height:44px;cursor:pointer}
+</style>
+<section class="s s14 dark" data-d="5" data-p="-22,4,1,0,1,0,.2" data-n="Every drop deserves a second life. This is Minted.">
+  <div class="in R"><div class="t">
+    <h2>Every drop deserves a <span class="hl">second life.</span></h2>
+    <div class="end"><img class="endlogo" src="logo-white.png" alt="minted"><button id="again" type="button">Play again</button></div>
+  </div></div>
+</section>
+
+<script>
+{
+const secs=[...document.querySelectorAll('.s')], N=secs.length;
+const stage=document.getElementById('stage');
+const prog=document.getElementById('prog'), count=document.getElementById('count'), play=document.getElementById('play');
+const notes=document.getElementById('notes'), nbtn=document.getElementById('nbtn');
+const P=secs.map(s=>{const v=s.dataset.p.split(',').map(Number);return{x:v[0],y:v[1],s:v[2],r:v[3],o:v[4],p:v[5],mo:v[6]??1}});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tops=[];
+const measure=()=>{tops=secs.map(s=>s.offsetTop);tops.push(document.documentElement.scrollHeight-innerHeight)};
+const lerp=(a,b,t)=>a+(b-a)*t, ss=t=>t*t*(3-2*t);
+let active=-1;
+function frame(){
+  const y=scrollY;let i=0;
+  while(i<N-1&&y>=tops[i+1])i++;
+  const span=(tops[i+1]??tops[i])-tops[i];
+  const raw=span>0?Math.min(1,Math.max(0,(y-tops[i])/span)):0;
+  const t=ss(Math.min(1,Math.max(0,(raw-.15)/.7)));
+  const a=P[i],b=P[Math.min(i+1,N-1)];
+  const k=n=>lerp(a[n],b[n],t);
+  const mob=innerWidth<=760,adj=q=>(mob&&q.s<3)?{x:q.x*.35,y:26+q.y*.3,s:q.s*.5,o:q.o*q.mo}:q;
+  const A=adj(a),B=adj(b);
+  let x=lerp(A.x,B.x,t),yy=lerp(A.y,B.y,t),s=lerp(A.s,B.s,t),o=lerp(A.o,B.o,t);
+  if((A.s>3)!==(B.s>3)){ // zoom into the black band: keep the band heading to screen centre
+    const Hv=Math.min(78,980/innerHeight*100),bo=.178*Hv;
+    s=Math.exp(lerp(Math.log(A.s),Math.log(B.s),t));
+    const bp=lerp(A.y-bo*A.s,B.y-bo*B.s,t);yy=bp+bo*s;
+  }
+  stage.style.transform=`translate(calc(-50% + ${x}vw),calc(-50% + ${yy}vh)) rotate(${k('r')}deg) scale(${s})`;
+  stage.style.opacity=o;
+  const zb=Math.max(0,Math.min(1,(s-1)/8));stage.style.filter=zb>0?`brightness(${1-.6*zb})`:'';
+  const p=k('p');
+  stage.classList.toggle('peel',p>.5);
+  const cur=raw>.5?Math.min(i+1,N-1):i;
+  if(cur!==active){if(active>=0)sfx(cur);active=cur;secs.forEach((s,j)=>s.classList.toggle('on',j===cur));count.textContent=String(cur+1).padStart(2,'0')+' / '+N;notes.innerHTML='<small>Slide '+(cur+1)+' · say</small>'+(secs[cur].dataset.n||'')}
+  prog.style.width=(Math.min(1,y/(tops[N]||1))*100)+'%';
+}
+let ticking=false;
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;frame()})}},{passive:true});
+addEventListener('resize',()=>{measure();frame()});
+addEventListener('load',()=>{measure();frame()});
+measure();frame();
+
+
+const tkv=document.getElementById('tkv'),tkp=document.getElementById('tkp'),tks=null;
+if(tkv){tkv.addEventListener('timeupdate',()=>{tkp.style.width=(tkv.currentTime/(tkv.duration||5)*100)+'%'});}
+if(tkv){
+  tkv.muted=true;tkv.defaultMuted=true;tkv.playsInline=true;tkv.setAttribute('webkit-playsinline','');
+  // Safari won't stream a data: video; hand it a blob URL instead (single-file version)
+  // Safari needs byte-range video responses; a blob URL avoids depending on the host for that
+  const tkSrc=tkv.getAttribute('src');fetch(tkSrc).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const u=URL.createObjectURL(b.type?b:new Blob([b],{type:'video/mp4'}));const t=tkv.currentTime;tkv.src=u;tkv.load();tkv.currentTime=t;tryPlay()}).catch(()=>{});
+  const tkSlide=tkv.closest('.s');
+  const tkb=document.createElement('button');tkb.type='button';tkb.className='tk-playbtn';tkb.textContent='▶';tkb.setAttribute('aria-label','Play video');tkv.parentNode.appendChild(tkb);
+  tkb.addEventListener('click',e=>{e.stopPropagation();tryPlay()});
+  tkv.addEventListener('playing',()=>tkb.classList.remove('show'));
+  window.tryPlay=()=>{const p=tkv.play();if(p&&p.catch)p.catch(()=>tkb.classList.add('show'))};
+  new MutationObserver(()=>{if(tkSlide.classList.contains('on')){tkv.currentTime=0;tryPlay()}}).observe(tkSlide,{attributes:true,attributeFilter:['class']});
+  ['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(tkv.paused)tryPlay()},{passive:true}));
+  tkv.addEventListener('click',()=>{tkv.paused?tryPlay():tkv.pause()});
+  tryPlay();
+}
+nbtn.addEventListener('click',()=>{const o=notes.classList.toggle('open');nbtn.setAttribute('aria-expanded',o)});
+
+// autoplay: per-slide seconds in data-d, 60 s total
+const D=secs.map(x=>(+x.dataset.d||6)*1000), C=[0];D.forEach((d,j)=>C.push(C[j]+d));
+const TRANS=900;
+let playing=false,raf=0,t0=0;
+function stop(){if(!playing)return;playing=false;document.documentElement.classList.remove('presenting','peek');cancelAnimationFrame(raf);document.documentElement.style.scrollBehavior='';play.textContent='Play · 1:00'}
+function run(from){
+  measure();playing=true;document.documentElement.classList.add('presenting');t0=performance.now()-C[from];play.textContent='Pause';
+  document.documentElement.style.scrollBehavior='auto';
+  const step=now=>{
+    if(!playing)return;
+    const el=now-t0;
+    if(el>=C[N]){scrollTo(0,tops[N-1]);stop();return}
+    let n=0;while(n<N-1&&el>=C[n+1])n++;
+    const left=C[n+1]-el;
+    let target=tops[n];
+    if(n<N-1&&left<TRANS){const u=1-left/TRANS;target=reduce?tops[n+1]:lerp(tops[n],tops[n+1],ss(u))}
+    scrollTo(0,target);
+    raf=requestAnimationFrame(step);
+  };
+  raf=requestAnimationFrame(step);
+}
+
+// ---- sound effects (synthesised, no files) ----
+var SFX={ac:null,on:true,nb:null,t:[]};
+function sfxCtx(){if(!SFX.on)return null;if(!SFX.ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;SFX.ac=new A();const n=SFX.ac.sampleRate*2,b=SFX.ac.createBuffer(1,n,SFX.ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;SFX.nb=b}if(SFX.ac.state==='suspended')SFX.ac.resume();return SFX.ac}
+function env(ac,g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)}
+function noise(type,f0,f1,dur,peak,q){const ac=sfxCtx();if(!ac)return;const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=SFX.nb;f.type=type;f.Q.value=q||1;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);env(ac,g,t,dur*.35,peak,dur*.65);s.connect(f).connect(g).connect(ac.destination);s.start(t,Math.random());s.stop(t+dur+.05)}
+function tone(type,f0,f1,dur,peak){const ac=sfxCtx();if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);env(ac,g,t,.008,peak,dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.05)}
+const S={
+ whoosh:()=>noise('bandpass',350,2600,.55,.18,.8),
+ deep:()=>{noise('lowpass',180,1400,1.0,.35,.7);tone('sine',70,38,.9,.25)},
+ click:()=>noise('highpass',2500,2500,.03,.25,.7),
+ shutter:()=>{S.click();setTimeout(S.click,70)},
+ key:()=>{const ac=sfxCtx();if(!ac)return;const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=SFX.nb;f.type='bandpass';f.frequency.value=2600+Math.random()*900;f.Q.value=1.4;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.002);g.gain.exponentialRampToValueAtTime(0.0001,t+.028);s.connect(f).connect(g).connect(ac.destination);s.start(t,Math.random());s.stop(t+.04);tone('sine',420,260,.03,.05)},
+ tap:()=>{tone('sine',900,600,.06,.12);S.click()},
+ ding:()=>{tone('sine',1318,1318,.35,.12);setTimeout(()=>tone('sine',1760,1760,.4,.09),90)},
+ peel:()=>{const ac=sfxCtx();if(!ac)return;const t=ac.currentTime,dur=1.5;
+  const s=ac.createBufferSource(),bp=ac.createBiquadFilter(),lp=ac.createBiquadFilter(),g=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();
+  s.buffer=SFX.nb;bp.type='bandpass';bp.Q.value=.9;bp.frequency.setValueAtTime(900,t);bp.frequency.linearRampToValueAtTime(1700,t+dur*.6);bp.frequency.linearRampToValueAtTime(1200,t+dur);
+  lp.type='lowpass';lp.frequency.value=2600;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.35);g.gain.setValueAtTime(.09,t+dur*.7);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  lfo.frequency.setValueAtTime(14,t);lfo.frequency.linearRampToValueAtTime(26,t+dur*.6);lg.gain.value=.03;lfo.connect(lg).connect(g.gain);
+  s.connect(bp).connect(lp).connect(g).connect(ac.destination);s.start(t,Math.random());s.stop(t+dur+.05);lfo.start(t);lfo.stop(t+dur+.05);
+  setTimeout(()=>tone('sine',520,240,.09,.09),dur*1000-60)},
+ thump:()=>{tone('sine',110,42,.45,.45);noise('lowpass',300,120,.2,.15)},
+ card:()=>{tone('sine',300,150,.11,.16);tone('triangle',620,520,.05,.03)},
+ bell:()=>{tone('sine',1046,1046,.9,.07);setTimeout(()=>tone('sine',1568,1568,1.0,.05),120)},
+ drop:()=>{tone('sine',1100,320,.14,.22);setTimeout(()=>tone('sine',700,1400,.08,.07),120)}
+};
+function at(ms,fn){SFX.t.push(setTimeout(fn,ms))}
+function sfx(i){SFX.t.forEach(clearTimeout);SFX.t=[];if(!SFX.on||!SFX.ac)return;
+ const plan={
+  1:()=>[0,350,700,1050,1400].forEach(ms=>at(ms+150,S.shutter)),
+  2:()=>{let ms=300;for(let k=0;k<13;k++){at(ms,S.key);ms+=55+Math.random()*45}at(1700,S.tap);at(2250,S.whoosh)},
+  3:()=>{S.whoosh();at(250,S.drop)},
+  4:()=>at(450,S.peel),
+  5:()=>S.deep(),
+  6:()=>{[0,150,300,450].forEach(ms=>at(ms+120,S.card));at(900,S.bell)},
+  7:()=>{at(800,S.ding);at(1300,S.tap);at(2100,S.whoosh);at(2800,S.whoosh)},
+  8:()=>S.whoosh(),
+  9:()=>at(100,S.thump),
+  10:()=>at(100,S.thump),
+  11:()=>{S.whoosh();at(500,S.drop)}
+ };
+ (plan[i]||S.whoosh)();
+}
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(SFX.on)sfxCtx()},{passive:true}));
+const sbtn=document.getElementById('sbtn');
+sbtn.addEventListener('click',()=>{SFX.on=!SFX.on;sbtn.textContent=SFX.on?'🔊':'🔇';sbtn.title=sbtn.ariaLabel=SFX.on?'Sound on':'Sound off';sbtn.setAttribute('aria-pressed',SFX.on);if(!SFX.on&&SFX.ac){SFX.t.forEach(clearTimeout);SFX.ac.suspend()}else sfxCtx()});
+// tap / key navigation
+const go=d=>{measure();const n=Math.max(0,Math.min(N-1,active+d));if(playing)stop();document.documentElement.style.scrollBehavior='';scrollTo({top:tops[n],behavior:reduce?'auto':'smooth'})};
+const touch=matchMedia('(pointer:coarse)').matches;
+if(touch){document.documentElement.classList.add('tapnav');
+  document.addEventListener('click',e=>{if(e.target.closest('button,a,.bar,.notes,video,input'))return;go(e.clientX<innerWidth*.3?-1:1)});}
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(-1)}});
+let pk=0;addEventListener('mousemove',()=>{if(!playing)return;const r=document.documentElement;r.classList.add('peek');clearTimeout(pk);pk=setTimeout(()=>r.classList.remove('peek'),1800)});addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
+play.addEventListener('click',()=>{sfxCtx();if(playing){stop();return}const from=active>=N-1?0:active;if(from===0&&scrollY>0)scrollTo(0,0);run(from)});
+document.getElementById('again').addEventListener('click',()=>{stop();scrollTo(0,0);setTimeout(()=>run(0),reduce?0:50)});
+['wheel','touchstart'].forEach(e=>addEventListener(e,stop,{passive:true}));
+addEventListener('keydown',e=>{
+  const go=d=>{e.preventDefault();stop();measure();const j=Math.max(0,Math.min(N-1,active+d));scrollTo({top:tops[j],behavior:reduce?'auto':'smooth'})};
+  if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)&&e.target.tagName!=='BUTTON')go(1);
+  else if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key))go(-1);
+  else if(e.key==='n'||e.key==='N'||e.key==='s'||e.key==='S')nbtn.click();
+});
+}
+</script>
+</body>
+</html>
