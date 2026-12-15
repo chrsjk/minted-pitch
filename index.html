@@ -626,7 +626,12 @@ if(tkv){
   tkv.muted=true;tkv.defaultMuted=true;tkv.playsInline=true;tkv.setAttribute('webkit-playsinline','');
   // Safari won't stream a data: video; hand it a blob URL instead (single-file version)
   // Safari needs byte-range video responses; a blob URL avoids depending on the host for that
-  const tkSrc=tkv.getAttribute('src');fetch(tkSrc).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const u=URL.createObjectURL(b.type?b:new Blob([b],{type:'video/mp4'}));const t=tkv.currentTime;tkv.src=u;tkv.load();tkv.currentTime=t;tryPlay()}).catch(()=>{});
+  // keep the normal file; only fall back to an in-memory copy if the browser can't play it
+  // (or, in the single-file version, where Safari won't stream a data: video)
+  const tkSrc=tkv.getAttribute('src');let tkTried=false;
+  const toBlob=()=>{if(tkTried)return;tkTried=true;fetch(tkSrc).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const u=URL.createObjectURL(b.type?b:new Blob([b],{type:'video/mp4'}));tkv.addEventListener('error',()=>{if(tkv.src===u){tkv.src=tkSrc;tkv.load()}},{once:true});tkv.src=u;tkv.load();tryPlay()}).catch(()=>{})};
+  if(tkSrc.startsWith('data:'))setTimeout(toBlob,0);
+  tkv.addEventListener('error',toBlob);
   const tkSlide=tkv.closest('.s');
   const tkb=document.createElement('button');tkb.type='button';tkb.className='tk-playbtn';tkb.textContent='▶';tkb.setAttribute('aria-label','Play video');tkv.parentNode.appendChild(tkb);
   tkb.addEventListener('click',e=>{e.stopPropagation();tryPlay()});
